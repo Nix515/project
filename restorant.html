@@ -169,6 +169,44 @@
       backdrop-filter: blur(4px);
     }
 
+    #broker-modal.modal-backdrop {
+      background: rgba(1, 3, 10, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    #broker-modal > div {
+      border: 1px solid rgba(240, 248, 255, 0.16);
+      background:
+        radial-gradient(ellipse 62% 54% at 52% 86%, rgba(18, 68, 255, 0.72) 0%, rgba(6, 42, 190, 0.48) 38%, transparent 100%),
+        radial-gradient(ellipse 44% 40% at 104% 62%, rgba(5, 25, 161, 0.42) 0%, transparent 100%),
+        linear-gradient(135deg, #02030a 0%, #030819 58%, #01030a 100%);
+      color: aliceblue;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+
+    #broker-modal h3,
+    #broker-modal p,
+    #broker-modal label,
+    #broker-modal button {
+      color: aliceblue;
+    }
+
+    #broker-modal .input-field,
+    #broker-modal select.input-field {
+      border-color: rgba(240, 248, 255, 0.28);
+      background: rgba(5, 12, 24, 0.58);
+      color: aliceblue;
+    }
+
+    #broker-modal .input-field::placeholder {
+      color: rgba(240, 248, 255, 0.68);
+    }
+
+    #broker-modal button[type="button"]:not([onclick="closeBrokerModal()"]),
+    #broker-modal button[type="submit"] {
+      border-color: rgba(240, 248, 255, 0.3);
+    }
+
     #plan-card-pro.plan-card-unselected,
     #plan-card-pro.plan-card-selected {
       background: #1d3f91 !important;
@@ -632,11 +670,32 @@
     }
 
     .xbot-account-card .xbot-start-button {
-      background: #20c8e8;
+      background: #1f4f9f;
+      color: #78cfff !important;
     }
 
     .xbot-account-card .xbot-stop-button {
-      background: #f15c79;
+      background: #f24b62;
+      color: #fff !important;
+    }
+
+    .xbot-account-card .xbot-stop-button:not(:disabled) {
+      background: #f24b62;
+      color: #fff !important;
+      box-shadow: 0 0 0 0 rgba(242, 75, 98, 0.62);
+      animation: xbotStopPulse 1.35s ease-out infinite;
+    }
+
+    @keyframes xbotStopPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(242, 75, 98, 0.58);
+      }
+      65% {
+        box-shadow: 0 0 0 8px rgba(242, 75, 98, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(242, 75, 98, 0);
+      }
     }
 
     .xbot-account-card .xbot-control-buttons svg {
@@ -649,6 +708,130 @@
       color: rgba(221, 233, 250, 0.65);
       font-size: 11px;
       line-height: 1.5;
+    }
+
+    .xbot-live-analysis {
+      margin-top: 18px;
+      padding: 14px 0 4px;
+    }
+
+    .xbot-live-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f1f5fb;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .xbot-live-heading svg {
+      width: 18px;
+      height: 18px;
+      color: #74dfff;
+    }
+
+    .xbot-live-chart {
+      width: 100%;
+      height: 112px;
+      margin-top: 12px;
+      overflow: visible;
+    }
+
+    .xbot-live-chart .chart-under-glow {
+      fill: none;
+      stroke: rgba(255, 220, 136, 0.42);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: blur(5px);
+      opacity: 0.72;
+    }
+
+    .xbot-live-chart .chart-grid {
+      stroke: rgba(167, 201, 255, 0.16);
+      stroke-width: 1;
+    }
+
+    .xbot-live-chart .chart-line {
+      fill: none;
+      stroke: #d8c99d;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 430;
+      stroke-dashoffset: 430;
+      filter: drop-shadow(0 0 3px rgba(226, 189, 103, 0.62));
+      animation: xbotDrawLine 2.2s ease-out forwards, xbotLineGlow 2.2s ease-in-out 2.2s infinite alternate;
+    }
+
+    .xbot-live-chart .chart-point {
+      fill: #f1e3b6;
+      stroke: #d8c99d;
+      stroke-width: 2.5;
+      filter: drop-shadow(0 0 7px rgba(255, 220, 136, 0.88));
+      opacity: 0;
+      animation: xbotPointReveal 0.35s ease-out 1.7s forwards;
+    }
+
+    .xbot-live-steps {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .xbot-live-step {
+      display: grid;
+      grid-template-columns: 18px 1fr 8px;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 10px;
+      border: 1px solid rgba(148, 180, 214, 0.08);
+      border-radius: 10px;
+      background: rgba(4, 10, 18, 0.22);
+      color: #dce9fa;
+      font-size: 11px;
+    }
+
+    .xbot-live-step svg {
+      width: 17px;
+      height: 17px;
+      color: #e2bd67;
+    }
+
+    .xbot-live-step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e2bd67;
+      box-shadow: 0 0 9px rgba(255, 220, 136, 0.92);
+      animation: xbotStepPulse 1.2s ease-in-out infinite;
+    }
+
+    .xbot-live-footer {
+      margin-top: 12px;
+      text-align: center;
+      color: rgba(221, 233, 250, 0.62);
+      font-size: 11px;
+    }
+
+    @keyframes xbotDrawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes xbotLineGlow {
+      from { filter: drop-shadow(0 0 2px rgba(226, 189, 103, 0.38)); }
+      to { filter: drop-shadow(0 0 6px rgba(255, 220, 136, 0.82)); }
+    }
+
+    @keyframes xbotPointReveal {
+      to { opacity: 1; }
+    }
+
+    @keyframes xbotStepPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.18); }
     }
 
     #broker-accounts-container > .xbot-empty-state {
@@ -716,10 +899,9 @@
       padding: clamp(24px, 6vw, 64px);
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 16% 14%, rgba(246, 252, 255, 0.96), transparent 34%),
-        radial-gradient(ellipse at 84% 28%, rgba(201, 231, 248, 0.9), transparent 38%),
-        radial-gradient(ellipse at 52% 88%, rgba(238, 249, 255, 0.82), transparent 32%),
-        linear-gradient(135deg, #9fc9e4 0%, #d6edfb 48%, #8bbbd8 100%);
+        radial-gradient(ellipse 62% 54% at 52% 86%, rgba(18, 68, 255, 0.95) 0%, rgba(6, 42, 190, 0.72) 38%, transparent 100%),
+        radial-gradient(ellipse 44% 40% at 104% 62%, rgba(5, 25, 161, 0.58) 0%, transparent 100%),
+        linear-gradient(135deg, #02030a 0%, #030819 58%, #01030a 100%);
     }
 
     #auth-section:not(.hidden)::before {
@@ -743,10 +925,15 @@
       padding: clamp(24px, 4vw, 36px);
       border: 1px solid rgba(255, 255, 255, 0.58);
       border-radius: clamp(30px, 6vw, 56px);
-      background: rgba(221, 240, 251, 0.47);
+      background:
+        radial-gradient(ellipse 62% 54% at 52% 86%, rgba(18, 68, 255, 0.38) 0%, rgba(6, 42, 190, 0.22) 38%, transparent 100%),
+        radial-gradient(ellipse 44% 40% at 104% 62%, rgba(5, 25, 161, 0.24) 0%, transparent 100%),
+        linear-gradient(135deg, rgba(2, 3, 10, 0.48) 0%, rgba(3, 8, 25, 0.42) 58%, rgba(1, 3, 10, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 28px 70px rgba(27, 80, 112, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.62);
+        0 28px 70px rgba(0, 0, 0, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(24px) saturate(135%);
       -webkit-backdrop-filter: blur(24px) saturate(135%);
     }
@@ -1169,7 +1356,11 @@
 
         <!-- TAB CONTENT 1: XBOT CONTROLS -->
         <div id="tab-content-xbot" class="space-y-6">
-          
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-mutedText mb-1">TRADING</div>
+            <h1 class="font-serif text-3xl sm:text-4xl text-forest font-medium">Xbot</h1>
+            <p class="text-xs text-mutedText mt-1">Manage your MT4 and MT5 accounts and bot controls.</p>
+          </div>
 
           <div class="space-y-4">
             <button onclick="openAddAccountModal()" class="xbot-add-account px-4 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2 shadow-sm">
@@ -1732,6 +1923,10 @@
       window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts/${accId}`), {
         botRunning: newState
       });
+      if (currentAccounts[accId]) {
+        currentAccounts[accId].botRunning = newState;
+        renderAccountsList(currentAccounts);
+      }
       showToast(newState ? "Bot started for account" : "Bot stopped for account");
     }
 
@@ -1867,7 +2062,7 @@
             </div>
           </div>
 
-          <div class="xbot-account-fields">
+          ${isRunning ? '' : `<div class="xbot-account-fields">
             <div class="xbot-field">
               <span class="xbot-field-label">Broker</span>
               <div class="xbot-field-value">${acc.broker || '--'}</div>
@@ -1889,7 +2084,42 @@
                 </button>
               </div>
             </div>
+          </div>`}
+
+          ${isRunning ? `
+          <div class="xbot-live-analysis">
+            <div class="xbot-live-heading">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12h3l2-5 4 10 3-7 2 2h4"/></svg>
+              LIVE ANALYSIS
+            </div>
+            <svg class="xbot-live-chart" viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true">
+              <line class="chart-grid" x1="0" y1="28" x2="360" y2="28"/>
+              <line class="chart-grid" x1="0" y1="56" x2="360" y2="56"/>
+              <line class="chart-grid" x1="0" y1="84" x2="360" y2="84"/>
+              <path class="chart-under-glow" d="M8 94 L38 78 L68 84 L98 58 L128 70 L158 35 L188 60 L218 48 L248 66 L278 28 L308 44 L340 22"/>
+              <path class="chart-line" d="M8 94 L38 78 L68 84 L98 58 L128 70 L158 35 L188 60 L218 48 L248 66 L278 28 L308 44 L340 22"/>
+              <circle class="chart-point" cx="340" cy="22" r="5"/>
+            </svg>
+            <div class="xbot-live-steps">
+              <div class="xbot-live-step">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></svg>
+                <span>Detecting market</span>
+                <span class="xbot-live-step-dot"></span>
+              </div>
+              <div class="xbot-live-step">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.8" d="M8 15l2-6 2 3 2-5 2 8"/></svg>
+                <span>Calibrating stop loss</span>
+                <span class="xbot-live-step-dot"></span>
+              </div>
+              <div class="xbot-live-step">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+                <span>AI scoring</span>
+                <span class="xbot-live-step-dot"></span>
+              </div>
+            </div>
+            <div class="xbot-live-footer">Elite Bot is monitoring your live account</div>
           </div>
+          ` : ''}
 
           <div class="xbot-control-panel">
             <div class="xbot-control-heading">
