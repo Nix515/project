@@ -75,9 +75,7 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        if (typeof window.listenToUserData === "function") {
-          window.listenToUserData(user);
-        }
+        window.listenToUserData(user);
       } else {
         document.getElementById('portal-section').classList.add('hidden');
         document.getElementById('auth-section').classList.remove('hidden');
@@ -169,6 +167,606 @@
     .modal-backdrop {
       background: rgba(13, 51, 29, 0.4);
       backdrop-filter: blur(4px);
+    }
+
+    #plan-card-pro.plan-card-unselected,
+    #plan-card-pro.plan-card-selected {
+      background: #1d3f91 !important;
+    }
+
+    #plan-card-bronze.plan-card-unselected,
+    #plan-card-bronze.plan-card-selected {
+      background: #2864d7 !important;
+    }
+
+    #plan-card-platinum.plan-card-unselected,
+    #plan-card-platinum.plan-card-selected {
+      background: #102b70 !important;
+    }
+
+    #plan-card-pro,
+    #plan-card-bronze,
+    #plan-card-platinum {
+      color: aliceblue !important;
+      border: 0;
+      border-radius: 22px;
+      box-shadow: 0 8px 18px rgba(12, 35, 95, 0.12);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #plan-card-pro:hover,
+    #plan-card-bronze:hover,
+    #plan-card-platinum:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(12, 35, 95, 0.16);
+    }
+
+    #plan-card-pro .plan-title,
+    #plan-card-bronze .plan-title,
+    #plan-card-platinum .plan-title {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    #plan-card-pro .plan-price,
+    #plan-card-bronze .plan-price,
+    #plan-card-platinum .plan-price {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(28px, 4.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    #plan-card-pro .plan-price span,
+    #plan-card-bronze .plan-price span,
+    #plan-card-platinum .plan-price span,
+    #plan-card-pro .plan-desc,
+    #plan-card-bronze .plan-desc,
+    #plan-card-platinum .plan-desc,
+    #plan-card-pro li,
+    #plan-card-bronze li,
+    #plan-card-platinum li {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #plan-card-pro .plan-price span,
+    #plan-card-bronze .plan-price span,
+    #plan-card-platinum .plan-price span {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
+      opacity: 0.88;
+    }
+
+    #plan-card-pro .plan-desc,
+    #plan-card-bronze .plan-desc,
+    #plan-card-platinum .plan-desc,
+    #plan-card-pro li,
+    #plan-card-bronze li,
+    #plan-card-platinum li {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    #plan-card-pro li svg,
+    #plan-card-bronze li svg,
+    #plan-card-platinum li svg {
+      color: aliceblue !important;
+    }
+
+    #plan-card-pro [id^="check-"],
+    #plan-card-bronze [id^="check-"],
+    #plan-card-platinum [id^="check-"] {
+      background: rgba(240, 248, 255, 0.2) !important;
+      color: aliceblue !important;
+    }
+
+    #tab-content-plans > .glass-card {
+      background: #1d3f91;
+      border: 1px solid rgba(240, 248, 255, 0.3);
+      border-radius: 22px;
+      color: aliceblue !important;
+      box-shadow: 0 8px 20px rgba(29, 63, 145, 0.16);
+    }
+
+    #tab-content-plans > .glass-card h3,
+    #tab-content-plans > .glass-card h4,
+    #tab-content-plans > .glass-card p,
+    #tab-content-plans > .glass-card label,
+    #tab-content-plans > .glass-card span,
+    #tab-content-plans > .glass-card div {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #tab-content-plans > .glass-card h3 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    #tab-content-plans > .glass-card h4 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    #tab-content-plans > .glass-card .payment-sub-card {
+      background: rgba(8, 45, 145, 0.28);
+      border: 1px solid rgba(240, 248, 255, 0.28);
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(8, 45, 145, 0.12);
+    }
+
+    #tab-content-plans > .glass-card .input-field {
+      border: 1px solid rgba(240, 248, 255, 0.48);
+      background: rgba(8, 45, 145, 0.32);
+      color: aliceblue;
+    }
+
+    #tab-content-plans > .glass-card .input-field::placeholder {
+      color: rgba(240, 248, 255, 0.72);
+    }
+
+    #tab-content-plans > .glass-card select option {
+      background: #185DF1;
+      color: aliceblue;
+    }
+
+    #tab-content-plans > .glass-card .border-t {
+      border-color: rgba(240, 248, 255, 0.32);
+    }
+
+    #tab-content-account .glass-card {
+      background: #1d3f91;
+      border: 1px solid rgba(240, 248, 255, 0.28);
+      color: aliceblue;
+      box-shadow: 0 8px 18px rgba(12, 35, 95, 0.12);
+    }
+
+    #tab-content-account > div:nth-child(2) .glass-card:nth-child(3n + 1) {
+      background: #1d3f91;
+    }
+
+    #tab-content-account > div:nth-child(2) .glass-card:nth-child(3n + 2) {
+      background: #2864d7;
+    }
+
+    #tab-content-account > div:nth-child(2) .glass-card:nth-child(3n) {
+      background: #102b70;
+    }
+
+    #tab-content-account > div:nth-child(2) .glass-card,
+    #tab-content-account > div:nth-child(2) .glass-card * {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #broker-accounts-container > .glass-card {
+      background: #2864d7;
+    }
+
+    #broker-accounts-container > .glass-card > div:first-child > div:first-child > span:first-child,
+    #broker-accounts-container > .glass-card > div:nth-child(2),
+    #broker-accounts-container > .glass-card > div:nth-child(4) div,
+    #broker-accounts-container > .glass-card > div:nth-child(4) span,
+    #broker-accounts-container > .glass-card > div:nth-child(5) > div:last-child {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #payment-history-container {
+      background: #102b70;
+      color: aliceblue;
+    }
+
+    #payment-history-container > div > div,
+    #payment-history-container > div > div * {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #tab-content-account > div:nth-child(5) .glass-card {
+      background: #1d3f91;
+    }
+
+    #tab-content-account > div:nth-child(5) .glass-card label {
+      color: aliceblue !important;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    #tab-content-account > div:nth-child(5) .glass-card .input-field {
+      border-color: rgba(240, 248, 255, 0.48);
+      background: rgba(8, 45, 145, 0.32);
+      color: aliceblue;
+    }
+
+    #tab-content-account > div:nth-child(5) .glass-card .input-field::placeholder {
+      color: rgba(240, 248, 255, 0.72);
+    }
+
+    #payment-pending-alert {
+      border-color: rgba(240, 248, 255, 0.3);
+      background: #185df1;
+      color: aliceblue !important;
+      box-shadow: 0 6px 16px rgba(24, 93, 241, 0.16);
+    }
+
+    #payment-pending-alert > div {
+      color: aliceblue !important;
+    }
+
+    #tab-content-account > div:nth-child(3) h2,
+    #tab-content-account > div:nth-child(4) h2,
+    #tab-content-account > div:nth-child(5) h2 {
+      color: aliceblue;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+
+    #tab-content-account > div:first-child > .text-mutedText,
+    #tab-content-account > div:first-child h1,
+    #tab-content-plans > div:first-child > .text-mutedText,
+    #tab-content-plans > div:first-child h1 {
+      color: aliceblue !important;
+    }
+
+    #tab-content-account > div:nth-child(3) > p,
+    #tab-content-plans > div:first-child > p {
+      color: rgba(240, 248, 255, 0.82) !important;
+    }
+
+    #tab-content-account > div:nth-child(3) > div:first-child,
+    #tab-content-account > div:nth-child(4) > div:first-child {
+      color: aliceblue;
+    }
+
+    #portal-section:not(.hidden) {
+      background:
+        radial-gradient(ellipse 62% 54% at 52% 86%, rgba(18, 68, 255, 0.95) 0%, rgba(6, 42, 190, 0.72) 38%, transparent 100%),
+        radial-gradient(ellipse 44% 40% at 104% 62%, rgba(5, 25, 161, 0.58) 0%, transparent 100%),
+        linear-gradient(135deg, #02030a 0%, #030819 58%, #01030a 100%);
+      background-attachment: fixed;
+    }
+
+    #portal-section:not(.hidden) > header {
+      background-color: transparent;
+    }
+
+    #portal-section input::placeholder,
+    #portal-section textarea::placeholder {
+      color: #fff !important;
+      opacity: 1;
+    }
+
+    #auth-section:not(.hidden) {
+      position: relative;
+      isolation: isolate;
+      flex: 1 0 auto;
+      min-height: 100vh;
+      padding: clamp(24px, 6vw, 64px);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 16% 14%, rgba(246, 252, 255, 0.96), transparent 34%),
+        radial-gradient(ellipse at 84% 28%, rgba(201, 231, 248, 0.9), transparent 38%),
+        radial-gradient(ellipse at 52% 88%, rgba(238, 249, 255, 0.82), transparent 32%),
+        linear-gradient(135deg, #9fc9e4 0%, #d6edfb 48%, #8bbbd8 100%);
+    }
+
+    #auth-section:not(.hidden)::before {
+      position: absolute;
+      z-index: -1;
+      inset: -8%;
+      content: "";
+      background:
+        linear-gradient(132deg, transparent 30%, rgba(255, 255, 255, 0.35) 30.2%, transparent 31.5%),
+        linear-gradient(28deg, transparent 52%, rgba(100, 160, 194, 0.16) 52.2%, transparent 54%),
+        radial-gradient(ellipse at 34% 62%, rgba(255, 255, 255, 0.7), transparent 25%),
+        radial-gradient(ellipse at 73% 7%, rgba(255, 255, 255, 0.62), transparent 28%);
+      filter: blur(7px);
+      pointer-events: none;
+    }
+
+    #auth-section > div {
+      position: relative;
+      width: min(100%, 690px);
+      max-width: 690px;
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: clamp(30px, 6vw, 56px);
+      background: rgba(221, 240, 251, 0.47);
+      box-shadow:
+        0 28px 70px rgba(27, 80, 112, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+    }
+
+    #auth-section #login-box.hidden,
+    #auth-section #register-box.hidden {
+      display: none;
+    }
+
+    #auth-section #login-box:not(.hidden),
+    #auth-section #register-box:not(.hidden) {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.5vw, 20px);
+    }
+
+    #auth-section #login-box:not(.hidden) > :not([hidden]) ~ :not([hidden]),
+    #auth-section #register-box:not(.hidden) > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0;
+    }
+
+    #auth-section #login-box > div:first-child,
+    #auth-section #register-box > div:first-child {
+      order: 0;
+    }
+
+    #auth-section #login-box > div:first-child h2,
+    #auth-section #register-box > div:first-child h2 {
+      margin: 0;
+      color: #2659c9;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+    }
+
+    #auth-section #login-box > div:first-child h2::after,
+    #auth-section #register-box > div:first-child h2::after {
+      display: block;
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    #auth-section #login-box > div:first-child h2::after {
+      content: "Log in";
+    }
+
+    #auth-section #register-box > div:first-child h2::after {
+      content: "Sign up";
+    }
+
+    #auth-section #login-box > div:first-child p,
+    #auth-section #register-box > div:first-child p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #auth-section #login-box > p,
+    #auth-section #register-box > p {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: auto;
+      padding: 0;
+      margin: 0;
+      color: transparent;
+      font-size: 0;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    #auth-section #login-box > p a,
+    #auth-section #register-box > p a {
+      position: relative;
+      display: inline-block;
+      width: 64px;
+      height: 28px;
+      color: #2659c9;
+      font-size: 0;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    #auth-section #login-box > p a::after,
+    #auth-section #register-box > p a::after {
+      font-size: clamp(13px, 1.8vw, 15px);
+      font-weight: 400;
+    }
+
+    #auth-section #login-box > p a::after {
+      content: "Sign up";
+    }
+
+    #auth-section #register-box > p a::after {
+      content: "Log in";
+    }
+
+    #auth-section #login-box > p a::after,
+    #auth-section #register-box > p a::after {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    #auth-section #login-box form,
+    #auth-section #register-box form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      order: 1;
+    }
+
+    #auth-section #login-box form > div,
+    #auth-section #register-box form > div {
+      position: relative;
+      margin: 0;
+    }
+
+    #auth-section #login-box form label,
+    #auth-section #register-box form label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #auth-section #login-box form input,
+    #auth-section #register-box form input {
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      min-height: 42px;
+      aspect-ratio: 8.8 / 1;
+      padding: 0 26px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      background: rgba(241, 249, 254, 0.36);
+      color: #145f86;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(15px, 2vw, 18px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    }
+
+    #auth-section #login-box form input::placeholder,
+    #auth-section #register-box form input::placeholder {
+      color: #6fa9cb;
+      opacity: 1;
+    }
+
+    #auth-section #login-box form input:focus,
+    #auth-section #register-box form input:focus {
+      border-color: rgba(29, 117, 160, 0.7);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(46, 137, 180, 0.14);
+    }
+
+    #auth-section #login-box form button,
+    #auth-section #register-box form button {
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      min-height: 42px;
+      aspect-ratio: 8.8 / 1;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-top: clamp(8px, 2vw, 16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: #2659c9;
+      color: #fff;
+      font-size: clamp(16px, 2.4vw, 20px);
+      font-weight: 700;
+      box-shadow: 0 14px 24px rgba(38, 89, 201, 0.32);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    #auth-section #login-box form button:hover,
+    #auth-section #register-box form button:hover {
+      transform: translateY(-1px);
+      background: #1f4fb8;
+      box-shadow: 0 17px 28px rgba(38, 89, 201, 0.36);
+    }
+
+    #auth-section #login-box > div.flex.items-center,
+    #auth-section #register-box > div.flex.items-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      order: 2;
+    }
+
+    #auth-section #login-box > div.flex.items-center > div,
+    #auth-section #register-box > div.flex.items-center > div {
+      height: 1px;
+      border-color: rgba(75, 146, 185, 0.32);
+    }
+
+    #auth-section #login-box > div.flex.items-center span,
+    #auth-section #register-box > div.flex.items-center span {
+      color: #6fa9cb;
+      font-size: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    #auth-section #login-box > div.flex.items-center span::after,
+    #auth-section #register-box > div.flex.items-center span::after {
+      content: "or continue with";
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    #auth-section #login-box > button,
+    #auth-section #register-box > button {
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      min-height: 42px;
+      aspect-ratio: 8.8 / 1;
+      padding-top: 0;
+      padding-bottom: 0;
+      order: 3;
+      border: 2px solid rgba(53, 130, 174, 0.34);
+      border-radius: 999px;
+      background: rgba(218, 239, 251, 0.18);
+      color: #17658e;
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 500;
+      box-shadow: none;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    #auth-section #login-box > button:hover,
+    #auth-section #register-box > button:hover {
+      border-color: rgba(35, 115, 159, 0.55);
+      background: rgba(240, 249, 255, 0.38);
+    }
+
+    #auth-section #login-box > button svg,
+    #auth-section #register-box > button svg {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      #auth-section:not(.hidden) {
+        padding: 20px 14px;
+      }
+
+      #auth-section > div {
+        padding: 24px 18px;
+        border-radius: 28px;
+      }
+
+      #auth-section #login-box:not(.hidden),
+      #auth-section #register-box:not(.hidden) {
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #auth-section #login-box form button,
+      #auth-section #register-box form button,
+      #auth-section #login-box > button,
+      #auth-section #register-box > button {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -513,24 +1111,9 @@
               <div class="text-xs text-mutedText">Nakasiita Shakirah</div>
             </div>
 
-            <div class="payment-sub-card space-y-1">
-              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-mutedText">
-                <span>AIRTEL MONEY</span>
-                <button onclick="copyToClipboard('0743453912')" class="text-forest underline font-semibold text-[11px] cursor-pointer">Copy</button>
-              </div>
-              <div class="text-base font-serif font-semibold text-forest">0743453912</div>
-              <div class="text-xs text-mutedText">Nakalema Sumayah</div>
-            </div>
+            
 
-            <div class="payment-sub-card space-y-1">
-              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-mutedText">
-                <span> BINANCE — USDT (TRC20)</span>
-                <button onclick="copyToClipboard('TBghDNeXQ6sh6g3moaFvt5cPDx2DUEqtYz')" class="text-forest underline font-semibold text-[11px] cursor-pointer">Copy</button>
-              </div>
-              <div class="text-xs font-mono font-semibold text-forest break-all">TBghDNeXQ6sh6g3moaFvt5cPDx2DUEqtYz</div>
-              <div class="text-xs text-mutedText">USDT TRC20 wallet</div>
-            </div>
-
+          
             <!-- PAYMENT SUBMISSION INPUT FIELDS -->
             <div class="pt-4 space-y-3 border-t border-cardBorder">
               <h4 class="font-serif text-lg font-semibold text-forest">Submit Payment Confirmation Details</h4>
@@ -564,7 +1147,7 @@
               
               <br>
               <br>
-<a href="https://wa.me/256743453912" style="background-color: #25D366" class="w-full py-3 px-4 rounded-full  text-white text-xs font-medium transition shadow-sm mt-2">
+<a href="https://wa.me/971542961986" style="background-color: #25D366" class="w-full py-3 px-4 rounded-full  text-white text-xs font-medium transition shadow-sm mt-2">
                 Submit Sreenshot via whatsapp
               </a>   
             </div>
@@ -660,10 +1243,8 @@
     let currentAccounts = {};
     let toastTimeout = null;
     let currentUid = null;
-    let currentUserObj = null;
-    let userListenerUnsub = null;
     let visiblePasswords = {};
-    let masterAccountActive = false;
+    let masterAccountActive = true;
 
     function toggleAuthMode(mode) {
       const loginBox = document.getElementById('login-box');
@@ -737,30 +1318,8 @@
       showToast("Copied to clipboard!");
     }
 
-    async function ensureUserNode(user, overrideName = "") {
-      if (!user || !window.rtdbMethods || !window.firebaseDb) return;
-      const userRef = window.rtdbMethods.ref(window.firebaseDb, 'users/' + user.uid);
-      const snap = await window.rtdbMethods.get(userRef);
-      if (!snap.exists()) {
-        const defaultName = overrideName || user.displayName || (user.email ? user.email.split('@')[0] : 'User');
-        await window.rtdbMethods.set(userRef, {
-          name: defaultName,
-          email: user.email || '',
-          plan: 'bronze',
-          status: 'pending',
-          createdAt: new Date().toISOString()
-        });
-      } else if (overrideName && !snap.val().name) {
-        await window.rtdbMethods.update(userRef, { name: overrideName });
-      }
-    }
-
-    async function submitSubscriptionRequest() {
+    function submitSubscriptionRequest() {
       if (!currentUid) return;
-      if (currentUserObj) {
-        await ensureUserNode(currentUserObj);
-      }
-
       const prices = { pro: 50, bronze: 100, platinum: 250 };
       const amount = prices[currentUserPlan] || 100;
 
@@ -774,7 +1333,7 @@
         return;
       }
 
-      await window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, 'users/' + currentUid), {
+      window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, 'users/' + currentUid), {
         plan: currentUserPlan,
         status: 'pending',
         contactName: contact,
@@ -784,7 +1343,7 @@
 
       const paymentRef = window.rtdbMethods.ref(window.firebaseDb, 'users/' + currentUid + '/payments');
       const newPaymentRef = window.rtdbMethods.push(paymentRef);
-      await window.rtdbMethods.set(newPaymentRef, {
+      window.rtdbMethods.set(newPaymentRef, {
         plan: currentUserPlan,
         amount: amount,
         date: new Date().toISOString(),
@@ -868,12 +1427,9 @@
       document.getElementById('broker-modal').classList.add('hidden');
     }
 
-    async function handleSaveBrokerModal(e) {
+    function handleSaveBrokerModal(e) {
       e.preventDefault();
       if (!currentUid) return;
-      if (currentUserObj) {
-        await ensureUserNode(currentUserObj);
-      }
 
       const accId = document.getElementById('modal-account-id').value;
       const accData = {
@@ -891,11 +1447,11 @@
         if (currentAccounts[accId] && currentAccounts[accId].botRunning !== undefined) {
           accData.botRunning = currentAccounts[accId].botRunning;
         }
-        await window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts/${accId}`), accData);
+        window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts/${accId}`), accData);
         showToast("Broker account updated successfully");
       } else {
         const newRef = window.rtdbMethods.push(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts`));
-        await window.rtdbMethods.set(newRef, accData);
+        window.rtdbMethods.set(newRef, accData);
         showToast("New broker account added successfully");
       }
 
@@ -924,13 +1480,10 @@
       renderAccountsList(currentAccounts);
     }
 
-    async function handleSaveAccountDetails(e) {
+    function handleSaveAccountDetails(e) {
       e.preventDefault();
       if (!currentUid) return;
-      if (currentUserObj) {
-        await ensureUserNode(currentUserObj);
-      }
-      await window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, 'users/' + currentUid), {
+      window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, 'users/' + currentUid), {
         name: document.getElementById('acc-name').value,
         contactName: document.getElementById('contact-name').value,
         phone: document.getElementById('acc-phone').value,
@@ -939,69 +1492,79 @@
       showToast("Account details updated");
     }
 
-    window.listenToUserData = async function(user) {
+    window.listenToUserData = function(user) {
       currentUid = user.uid;
-      currentUserObj = user;
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('portal-section').classList.remove('hidden');
 
-      if (typeof userListenerUnsub === "function") {
-        userListenerUnsub();
-        userListenerUnsub = null;
-      }
-
       const userRef = window.rtdbMethods.ref(window.firebaseDb, 'users/' + user.uid);
-      await ensureUserNode(user);
-
-      userListenerUnsub = window.rtdbMethods.onValue(userRef, (snapshot) => {
+      window.rtdbMethods.onValue(userRef, (snapshot) => {
         const data = snapshot.val();
-        if (!data) return;
+        if (data) {
+          currentUserPlan = (data.plan || 'bronze').toLowerCase();
+          masterAccountActive = (data.status === 'active');
 
-        currentUserPlan = (data.plan || 'bronze').toLowerCase();
-        masterAccountActive = (data.status === 'active');
-        selectPlan(currentUserPlan);
+          document.getElementById('display-user-name').innerText = data.name || user.email;
+          document.getElementById('display-user-plan').innerText = currentUserPlan.toUpperCase();
+          document.getElementById('card-plan-name').innerText = currentUserPlan.toUpperCase();
+          
+          document.getElementById('acc-name').value = data.name || "";
+          document.getElementById('contact-name').value = data.contactName || data.name || "";
+          document.getElementById('acc-phone').value = data.phone || "";
+          document.getElementById('acc-email').value = user.email || "";
+          document.getElementById('acc-notes').value = data.notes || "";
 
-        document.getElementById('display-user-name').innerText = data.name || user.email;
-        document.getElementById('display-user-plan').innerText = currentUserPlan.toUpperCase();
-        document.getElementById('card-plan-name').innerText = currentUserPlan.toUpperCase();
-        
-        document.getElementById('acc-name').value = data.name || "";
-        document.getElementById('contact-name').value = data.contactName || data.name || "";
-        document.getElementById('acc-phone').value = data.phone || "";
-        document.getElementById('acc-email').value = data.email || user.email || "";
-        document.getElementById('acc-notes').value = data.notes || "";
+          const prices = { pro: '$50 per month', bronze: '$100 per month', platinum: '$250 per month' };
+          document.getElementById('card-plan-price').innerText = prices[currentUserPlan] || '$100 per month';
 
-        const prices = { pro: '$50 per month', bronze: '$100 per month', platinum: '$250 per month' };
-        document.getElementById('card-plan-price').innerText = prices[currentUserPlan] || '$100 per month';
+          const statusElem = document.getElementById('display-user-status');
+          const alertBox = document.getElementById('payment-pending-alert');
 
-        const statusElem = document.getElementById('display-user-status');
-        const alertBox = document.getElementById('payment-pending-alert');
+          if (masterAccountActive) {
+            statusElem.className = "px-3 py-1 rounded-full text-xs font-semibold bg-activeBg text-activeText";
+            statusElem.innerText = "Active";
+            alertBox.classList.add('hidden');
+          } else {
+            statusElem.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+            statusElem.innerText = "Payment Pending / Deactivated";
+            alertBox.classList.remove('hidden');
+            
+            // If master deactivated user account, force all local bot states to false
+            if (data.accounts) {
+              Object.keys(data.accounts).forEach(accId => {
+                if (data.accounts[accId].botRunning) {
+                  window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts/${accId}`), {
+                    botRunning: false
+                  });
+                }
+              });
+            }
+          }
 
-        if (masterAccountActive) {
-          statusElem.className = "px-3 py-1 rounded-full text-xs font-semibold bg-activeBg text-activeText";
-          statusElem.innerText = "Active";
-          alertBox.classList.add('hidden');
+          if (data.startedDate) {
+            document.getElementById('card-started-date').innerText = new Date(data.startedDate).toLocaleString();
+          } else {
+            document.getElementById('card-started-date').innerText = "Pending";
+          }
+
+          if (data.renewalDate) {
+            document.getElementById('card-renewal-date').innerText = new Date(data.renewalDate).toLocaleString();
+          } else {
+            document.getElementById('card-renewal-date').innerText = "Pending";
+          }
+
+          currentAccounts = data.accounts || {};
+          renderAccountsList(currentAccounts);
+          renderPaymentHistory(data.payments || {}, currentUserPlan);
         } else {
-          statusElem.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
-          statusElem.innerText = "Payment Pending / Deactivated";
-          alertBox.classList.remove('hidden');
+          window.rtdbMethods.set(userRef, {
+            email: user.email,
+            name: user.displayName || user.email.split('@')[0],
+            plan: 'bronze',
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          });
         }
-
-        if (data.startedDate) {
-          document.getElementById('card-started-date').innerText = new Date(data.startedDate).toLocaleString();
-        } else {
-          document.getElementById('card-started-date').innerText = "Pending";
-        }
-
-        if (data.renewalDate) {
-          document.getElementById('card-renewal-date').innerText = new Date(data.renewalDate).toLocaleString();
-        } else {
-          document.getElementById('card-renewal-date').innerText = "Pending";
-        }
-
-        currentAccounts = data.accounts || {};
-        renderAccountsList(currentAccounts);
-        renderPaymentHistory(data.payments || {}, currentUserPlan);
       });
     };
 
@@ -1127,8 +1690,13 @@
       const email = document.getElementById('register-email').value;
       const pass = document.getElementById('register-password').value;
       window.fbAuthMethods.createUserWithEmailAndPassword(window.firebaseAuth, email, pass)
-        .then(async (cred) => {
-          await ensureUserNode(cred.user, name);
+        .then((cred) => {
+          window.rtdbMethods.set(window.rtdbMethods.ref(window.firebaseDb, 'users/' + cred.user.uid), {
+            name: name,
+            email: email,
+            plan: 'bronze',
+            status: 'pending'
+          });
         })
         .catch(err => showToast(err.message, false));
     }
@@ -1139,10 +1707,6 @@
     }
 
     function handleSignOut() {
-      if (typeof userListenerUnsub === "function") {
-        userListenerUnsub();
-        userListenerUnsub = null;
-      }
       window.fbAuthMethods.signOut(window.firebaseAuth);
     }
   </script>
