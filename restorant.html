@@ -371,22 +371,22 @@
       font-family: "Plus Jakarta Sans", sans-serif;
     }
 
-    #tab-content-account > div:nth-child(5) .glass-card {
-      background: #1d3f91;
-    }
-
-    #tab-content-account > div:nth-child(5) .glass-card label {
+    #tab-content-account > div:nth-child(4) .glass-card label {
       color: aliceblue !important;
       font-family: "Plus Jakarta Sans", sans-serif;
     }
 
-    #tab-content-account > div:nth-child(5) .glass-card .input-field {
+    #tab-content-account > div:nth-child(4) .glass-card {
+      background: #1d3f91;
+    }
+
+    #tab-content-account > div:nth-child(4) .glass-card .input-field {
       border-color: rgba(240, 248, 255, 0.48);
       background: rgba(8, 45, 145, 0.32);
       color: aliceblue;
     }
 
-    #tab-content-account > div:nth-child(5) .glass-card .input-field::placeholder {
+    #tab-content-account > div:nth-child(4) .glass-card .input-field::placeholder {
       color: rgba(240, 248, 255, 0.72);
     }
 
@@ -402,11 +402,276 @@
     }
 
     #tab-content-account > div:nth-child(3) h2,
-    #tab-content-account > div:nth-child(4) h2,
-    #tab-content-account > div:nth-child(5) h2 {
+    #tab-content-account > div:nth-child(4) h2 {
       color: aliceblue;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 700;
+    }
+
+    #tab-content-xbot > div:first-child > .text-mutedText,
+    #tab-content-xbot > div:first-child h1,
+    #tab-content-xbot > div:first-child p {
+      color: aliceblue !important;
+    }
+
+    #tab-content-xbot > div:first-child p {
+      color: rgba(240, 248, 255, 0.78) !important;
+    }
+
+    #tab-content-xbot > div:first-child .text-mutedText {
+      opacity: 0.78;
+    }
+
+    #tab-content-xbot .xbot-add-account {
+      border: 1px solid rgba(129, 230, 255, 0.42);
+      background: #19bfe7;
+      color: #05243a;
+      box-shadow: 0 8px 20px rgba(25, 191, 231, 0.16);
+    }
+
+    #tab-content-xbot .xbot-add-account:hover {
+      background: #43d2f3;
+    }
+
+    #broker-accounts-container > .xbot-account-card {
+      padding: clamp(18px, 5vw, 28px);
+      border: 1px solid rgba(148, 180, 214, 0.15);
+      border-radius: 22px;
+      background: linear-gradient(155deg, #172333 0%, #101923 55%, #0d151f 100%);
+      color: #e7edf8;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .xbot-account-card .xbot-card-header,
+    .xbot-account-card .xbot-account-title,
+    .xbot-account-card .xbot-card-actions,
+    .xbot-account-card .xbot-control-heading,
+    .xbot-account-card .xbot-status-row,
+    .xbot-account-card .xbot-control-buttons {
+      display: flex;
+      align-items: center;
+    }
+
+    .xbot-account-card .xbot-card-header,
+    .xbot-account-card .xbot-status-row {
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .xbot-account-card .xbot-account-title,
+    .xbot-account-card .xbot-control-heading {
+      gap: 10px;
+      color: #f1f5fb;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+    }
+
+    .xbot-account-card .xbot-account-title svg,
+    .xbot-account-card .xbot-control-heading svg {
+      width: 19px;
+      height: 19px;
+      color: #d8e8ff;
+    }
+
+    .xbot-account-card .xbot-account-title > div {
+      display: grid;
+      gap: 2px;
+    }
+
+    .xbot-account-card .xbot-account-name {
+      color: rgba(221, 233, 250, 0.62);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .xbot-account-card .xbot-card-actions {
+      gap: 12px;
+    }
+
+    .xbot-account-card .xbot-card-actions button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border: 0;
+      background: transparent;
+      color: #ff6575;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .xbot-account-card .xbot-card-actions button:hover {
+      color: #ff9aa5;
+    }
+
+    .xbot-account-card .xbot-card-actions svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .xbot-account-card .xbot-account-fields {
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .xbot-account-card .xbot-field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .xbot-account-card .xbot-field-label,
+    .xbot-account-card .xbot-control-label {
+      color: #82b8ff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .xbot-account-card .xbot-field-value {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+      padding: 0 13px;
+      border: 1px solid rgba(141, 166, 199, 0.16);
+      border-radius: 11px;
+      background: rgba(5, 12, 21, 0.24);
+      color: #dce9fa;
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .xbot-account-card .xbot-field-value button {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px;
+      border: 0;
+      background: transparent;
+      color: #82b8ff;
+    }
+
+    .xbot-account-card .xbot-field-value button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .xbot-account-card .xbot-control-panel {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid rgba(148, 180, 214, 0.12);
+      border-radius: 16px;
+      background: rgba(4, 10, 18, 0.28);
+    }
+
+    .xbot-account-card .xbot-control-heading {
+      font-size: 14px;
+    }
+
+    .xbot-account-card .xbot-status-row {
+      margin-top: 13px;
+    }
+
+    .xbot-account-card .xbot-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 91, 111, 0.14);
+      color: #ff8391;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .xbot-account-card .xbot-status-pill.is-running {
+      background: rgba(50, 219, 161, 0.14);
+      color: #59e0b4;
+    }
+
+    .xbot-account-card .xbot-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .xbot-account-card .xbot-control-buttons {
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .xbot-account-card .xbot-control-buttons button {
+      display: inline-flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 10px;
+      color: #071725;
+      font-size: 12px;
+      font-weight: 700;
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .xbot-account-card .xbot-control-buttons button:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .xbot-account-card .xbot-control-buttons button:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+    }
+
+    .xbot-account-card .xbot-start-button {
+      background: #20c8e8;
+    }
+
+    .xbot-account-card .xbot-stop-button {
+      background: #f15c79;
+    }
+
+    .xbot-account-card .xbot-control-buttons svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .xbot-account-card .xbot-control-note {
+      margin-top: 10px;
+      color: rgba(221, 233, 250, 0.65);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    #broker-accounts-container > .xbot-empty-state {
+      border: 1px dashed rgba(148, 180, 214, 0.28);
+      border-radius: 18px;
+      background: rgba(17, 29, 43, 0.74);
+      color: #dce9fa;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (max-width: 420px) {
+      .xbot-account-card .xbot-control-panel {
+        padding: 13px;
+      }
+
+      .xbot-account-card .xbot-control-buttons {
+        gap: 8px;
+      }
+
+      .xbot-account-card .xbot-control-buttons button {
+        padding: 8px 7px;
+        font-size: 11px;
+      }
     }
 
     #tab-content-account > div:first-child > .text-mutedText,
@@ -416,7 +681,6 @@
       color: aliceblue !important;
     }
 
-    #tab-content-account > div:nth-child(3) > p,
     #tab-content-plans > div:first-child > p {
       color: rgba(240, 248, 255, 0.82) !important;
     }
@@ -886,7 +1150,10 @@
             Sign out
           </button>
 
-          <button onclick="switchTab('account')" id="nav-account" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#1F4A30] text-white transition">
+          <button onclick="switchTab('xbot')" id="nav-xbot" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#1F4A30] text-white transition">
+            Xbot
+          </button>
+          <button onclick="switchTab('account')" id="nav-account" class="px-4 py-1.5 rounded-full text-xs font-medium text-emerald-100 hover:bg-[#1F4A30]/60 transition">
             My account
           </button>
           <button onclick="switchTab('plans')" id="nav-plans" class="px-4 py-1.5 rounded-full text-xs font-medium text-emerald-100 hover:bg-[#1F4A30]/60 transition">
@@ -900,8 +1167,28 @@
     <main class="flex-1 px-4 py-6 sm:px-6">
       <div class="max-w-xl mx-auto space-y-6">
 
-        <!-- TAB CONTENT 1: MY ACCOUNT VIEW -->
-        <div id="tab-content-account" class="space-y-6">
+        <!-- TAB CONTENT 1: XBOT CONTROLS -->
+        <div id="tab-content-xbot" class="space-y-6">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-mutedText mb-1">TRADING</div>
+            <h1 class="font-serif text-3xl sm:text-4xl text-forest font-medium">Xbot</h1>
+            <p class="text-xs text-mutedText mt-1">Manage your MT4 and MT5 accounts and bot controls.</p>
+          </div>
+
+          <div class="space-y-4">
+            <button onclick="openAddAccountModal()" class="xbot-add-account px-4 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Add account
+            </button>
+
+            <div id="broker-accounts-container" class="space-y-4">
+              <!-- Dynamically populated broker account cards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 2: MY ACCOUNT VIEW -->
+        <div id="tab-content-account" class="space-y-6 hidden">
           
           <div>
             <div class="text-[11px] font-bold uppercase tracking-widest text-mutedText mb-1">MY ACCOUNT</div>
@@ -939,27 +1226,6 @@
             <div class="glass-card p-5">
               <div class="text-[10px] font-bold uppercase tracking-widest text-mutedText mb-2">NEXT RENEWAL</div>
               <div class="font-serif text-2xl text-forest font-normal" id="card-renewal-date">Pending</div>
-            </div>
-          </div>
-
-          <!-- Broker Accounts Section -->
-          <div class="pt-2 space-y-4">
-            <div class="flex items-center gap-2 text-forest">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
-              <h2 class="font-serif text-2xl font-normal text-forest">Broker accounts</h2>
-            </div>
-            <p class="text-xs text-mutedText leading-relaxed">
-              Add the MT4 or MT5 account the XAUUSD bot should trade, then start and stop the bot here.
-            </p>
-
-            <button onclick="openAddAccountModal()" class="px-4 py-2.5 rounded-full bg-forest text-white text-xs font-medium hover:bg-forestHover transition flex items-center gap-2 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              Add account
-            </button>
-
-            <!-- Dynamic Container for Broker Account Cards -->
-            <div id="broker-accounts-container" class="space-y-4">
-              <!-- Dynamically populated broker account cards -->
             </div>
           </div>
 
@@ -1259,22 +1525,21 @@
     }
 
     function switchTab(tab) {
-      const accountContent = document.getElementById('tab-content-account');
-      const plansContent = document.getElementById('tab-content-plans');
-      const navAccount = document.getElementById('nav-account');
-      const navPlans = document.getElementById('nav-plans');
+      const tabs = {
+        xbot: { content: 'tab-content-xbot', nav: 'nav-xbot' },
+        account: { content: 'tab-content-account', nav: 'nav-account' },
+        plans: { content: 'tab-content-plans', nav: 'nav-plans' }
+      };
+      const selectedTab = tabs[tab];
+      if (!selectedTab) return;
 
-      if (tab === 'account') {
-        accountContent.classList.remove('hidden');
-        plansContent.classList.add('hidden');
-        navAccount.className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#1F4A30] text-white transition";
-        navPlans.className = "px-4 py-1.5 rounded-full text-xs font-medium text-emerald-100 hover:bg-[#1F4A30]/60 transition";
-      } else {
-        plansContent.classList.remove('hidden');
-        accountContent.classList.add('hidden');
-        navPlans.className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#1F4A30] text-white transition";
-        navAccount.className = "px-4 py-1.5 rounded-full text-xs font-medium text-emerald-100 hover:bg-[#1F4A30]/60 transition";
-      }
+      Object.keys(tabs).forEach(key => {
+        const isSelected = key === tab;
+        document.getElementById(tabs[key].content).classList.toggle('hidden', !isSelected);
+        document.getElementById(tabs[key].nav).className = isSelected
+          ? "px-4 py-1.5 rounded-full text-xs font-medium bg-[#1F4A30] text-white transition"
+          : "px-4 py-1.5 rounded-full text-xs font-medium text-emerald-100 hover:bg-[#1F4A30]/60 transition";
+      });
     }
 
     function selectPlan(planKey) {
@@ -1466,9 +1731,8 @@
       }
     }
 
-    function toggleAccountBot(accId, currentState) {
+    function setAccountBotState(accId, newState) {
       if (!currentUid || !masterAccountActive) return;
-      const newState = !currentState;
       window.rtdbMethods.update(window.rtdbMethods.ref(window.firebaseDb, `users/${currentUid}/accounts/${accId}`), {
         botRunning: newState
       });
@@ -1574,7 +1838,7 @@
       const keys = Object.keys(accounts);
 
       if (keys.length === 0) {
-        container.innerHTML = `<div class="glass-card p-5 text-xs text-mutedText">No broker accounts added yet. Click "Add account" above.</div>`;
+        container.innerHTML = `<div class="xbot-empty-state p-5 text-sm">No broker accounts yet. Add an account to configure your bot.</div>`;
         return;
       }
 
@@ -1582,61 +1846,77 @@
         const acc = accounts[accId];
         const isRunning = masterAccountActive && !!acc.botRunning;
         const showPwd = !!visiblePasswords[accId];
+        const platform = acc.platform || 'MT5';
 
         const card = document.createElement('div');
-        card.className = "glass-card p-6 space-y-4";
+        card.className = "xbot-account-card";
         card.innerHTML = `
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-serif text-2xl text-forest font-medium">${acc.name || 'Account'}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EAE2D8] text-forest">${acc.platform || 'MT5'}</span>
+          <div class="xbot-card-header">
+            <div class="xbot-account-title">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="1.5" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.8" d="M7 7h.01M7 17h.01"/></svg>
+              <div>
+                <span>${platform} ACCOUNT</span>
+                <span class="xbot-account-name">${acc.name || 'Account'}</span>
+              </div>
             </div>
-            
-            <div class="px-3 py-1 rounded-full text-xs font-medium ${isRunning ? 'bg-activeBg text-activeText' : 'bg-[#E8DDD1] text-forest'} flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full ${isRunning ? 'bg-emerald-600 animate-pulse' : 'bg-stone-400'}"></span>
-              <span>${isRunning ? 'Bot running' : 'Bot stopped'}</span>
+            <div class="xbot-card-actions">
+              <button type="button" onclick="openEditAccountModal('${accId}')" title="Edit account" aria-label="Edit ${acc.name || 'account'}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21H3v-3.572L16.732 3.732z"/></svg>
+                Edit
+              </button>
+              <button type="button" onclick="deleteAccount('${accId}')" title="Remove account" aria-label="Remove ${acc.name || 'account'}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                Remove
+              </button>
             </div>
           </div>
 
-          <div class="text-xs text-mutedText">
-            ${acc.broker || 'Broker'} · ${acc.server || 'Server'}
-          </div>
-
-          <div class="flex items-center gap-4 py-1">
-            <button onclick="openEditAccountModal('${accId}')" class="text-forest/70 hover:text-forest" title="Edit account">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 210.3H3v-3.572L16.732 3.732z"/></svg>
-            </button>
-            <button onclick="deleteAccount('${accId}')" class="text-red-700/70 hover:text-red-700" title="Delete account">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
-          </div>
-
-          <div class="space-y-3 pt-2 text-xs">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-mutedText">SERVER</div>
-              <div class="text-forest font-medium mt-0.5">${acc.server || '--'}</div>
+          <div class="xbot-account-fields">
+            <div class="xbot-field">
+              <span class="xbot-field-label">Broker</span>
+              <div class="xbot-field-value">${acc.broker || '--'}</div>
             </div>
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-mutedText">LOGIN</div>
-              <div class="text-forest font-medium mt-0.5">${acc.login || '--'}</div>
+            <div class="xbot-field">
+              <span class="xbot-field-label">Login</span>
+              <div class="xbot-field-value">${acc.login || '--'}</div>
             </div>
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-mutedText">PASSWORD</div>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-forest font-medium tracking-widest">${showPwd ? (acc.password || '') : '••••••••'}</span>
-                <button onclick="toggleAccountPassword('${accId}')" class="text-mutedText hover:text-forest">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <div class="xbot-field">
+              <span class="xbot-field-label">Server</span>
+              <div class="xbot-field-value">${acc.server || '--'}</div>
+            </div>
+            <div class="xbot-field">
+              <span class="xbot-field-label">Password</span>
+              <div class="xbot-field-value">
+                <span>${showPwd ? (acc.password || '') : '••••••••'}</span>
+                <button type="button" onclick="toggleAccountPassword('${accId}')" aria-label="${showPwd ? 'Hide' : 'Show'} account password">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="pt-3">
-            <button ${!masterAccountActive ? 'disabled title="Account deactivated by Master Dashboard"' : ''} onclick="toggleAccountBot('${accId}', ${isRunning})" class="px-5 py-2.5 rounded-full ${!masterAccountActive ? 'bg-stone-400 cursor-not-allowed opacity-60' : (isRunning ? 'bg-[#3B1919] hover:bg-[#4E2222]' : 'bg-forest hover:bg-forestHover')} text-white text-xs font-medium transition flex items-center gap-2 shadow-sm">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">${isRunning ? '<rect x="6" y="6" width="12" height="12" rx="1"/>' : '<path d="M8 5v14l11-7z"/>'}</svg>
-              <span>${!masterAccountActive ? 'Bot stopped (Inactive)' : (isRunning ? 'Stop bot' : 'Start bot')}</span>
-            </button>
-            <div class="text-[11px] text-mutedText mt-2.5">
+          <div class="xbot-control-panel">
+            <div class="xbot-control-heading">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.8" d="M9 7V5h6v2m-7 5h.01M16 12h.01M9 16h6"/></svg>
+              BOT CONTROL
+            </div>
+            <div class="xbot-status-row">
+              <span class="xbot-control-label">Bot Status</span>
+              <span class="xbot-status-pill ${isRunning ? 'is-running' : ''}">
+                <span class="xbot-status-dot"></span>${isRunning ? 'RUNNING' : 'STOPPED'}
+              </span>
+            </div>
+            <div class="xbot-control-buttons">
+              <button type="button" class="xbot-start-button" onclick="setAccountBotState('${accId}', true)" ${!masterAccountActive || isRunning ? 'disabled title="Bot cannot be started right now"' : ''}>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.8"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 8.5l5 3.5-5 3.5v-7z"/></svg>
+                START BOT
+              </button>
+              <button type="button" class="xbot-stop-button" onclick="setAccountBotState('${accId}', false)" ${!masterAccountActive || !isRunning ? 'disabled title="Bot is already stopped or account is inactive"' : ''}>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" stroke-width="1.8"/></svg>
+                STOP BOT
+              </button>
+            </div>
+            <div class="xbot-control-note">
               ${!masterAccountActive ? 'Your account is deactivated or pending master activation. Bot controls are locked.' : `The XAUUSD bot is ${isRunning ? 'running' : 'idle'} on this account.`}
             </div>
           </div>
